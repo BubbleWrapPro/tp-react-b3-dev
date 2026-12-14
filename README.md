@@ -14,6 +14,8 @@ Ghibli est une fanbase Studio Ghibli réalisée avec React et Vite. Les films, l
 
 ## Routes
 
+Les chemins ci-dessous sont relatifs à la racine de l’application.
+
 | Adresse | Page |
 | --- | --- |
 | `/` | Accueil |
@@ -29,11 +31,31 @@ Ghibli est une fanbase Studio Ghibli réalisée avec React et Vite. Les films, l
 Dans le dossier du projet :
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
 Vite indique ensuite l’adresse locale à ouvrir dans le navigateur.
+
+## Déploiement sur GitHub Pages
+
+Le dépôt est configuré pour publier le site à l’adresse
+<https://bubblewrappro.github.io/tp-react-b3-dev/>. Le préfixe du dépôt est
+défini dans `vite.config.js` et dans le `basename` de `BrowserRouter` dans
+`src/main.jsx`. Les routes du tableau ci-dessus sont donc précédées de
+`/tp-react-b3-dev` une fois le site publié.
+
+Le workflow `.github/workflows/deploy.yml` construit le site avec `npm run build`
+et le déploie automatiquement à chaque push sur la branche `main`. Pour l’activer :
+
+1. Sur GitHub, ouvrez **Settings → Pages**.
+2. Dans **Build and deployment → Source**, sélectionnez **GitHub Actions**.
+3. Poussez les changements sur `main`, puis vérifiez que le workflow a réussi
+   dans l’onglet **Actions**.
+
+Le workflow publie le contenu de `dist/` et en copie `index.html` vers
+`404.html` afin que les routes React Router fonctionnent aussi lors d’un accès
+direct ou d’un rechargement de page.
 
 ## Commandes disponibles
 
